@@ -1,6 +1,6 @@
 # Operating Systems
 
-운영체제의 process와 system call을 C로 다룬 운영체제 프로젝트입니다.
+운영체제의 process와 system call을 C로 다룬 프로젝트입니다.
 
 | 프로젝트 | 내용 | 언어 |
 |:---|:---|:---|
