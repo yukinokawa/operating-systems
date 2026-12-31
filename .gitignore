@@ -4,6 +4,12 @@
 *.dSYM/
 mini-shell/mini_shell
 cpu-scheduling-simulator/simulator
+virtual-memory-simulator/simulator
+
+# experiment output
+virtual-memory-simulator/tc_*.txt
+virtual-memory-simulator/log_*.txt
+virtual-memory-simulator/*.png
 
 # macOS
 .DS_Store
