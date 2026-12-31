@@ -96,7 +96,7 @@ flowchart TD
     C -- "아니요 (page fault)" --> D{"빈 frame이<br>있는가"}
     D -- 예 --> F["frame에<br>page 저장"]
     D -- 아니요 --> E["교체할 page 선택<br>PTE와 TLB entry<br>무효화"] --> F
-    F --> G["없는 page table을<br>만들고 PTE 갱신"] --> T
+    F --> G["없는 page table<br>생성, PTE 갱신"] --> T
 ```
 
 | 단계 | `simulator.c`의 함수 |
