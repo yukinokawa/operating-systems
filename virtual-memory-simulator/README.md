@@ -4,6 +4,30 @@
 
 Simulator, 입력 생성기, 그래프 생성기를 직접 구현했고, log 출력 함수(`log.c`, `log.h`)는 skeleton code를 사용했습니다.
 
+## 핵심 결과
+
+주소 접근 10,000회를 네 가지 분포로 만들어 RR과 LRU를 비교했습니다. Zipf 뒤의 숫자가 클수록 접근이 일부 page에 몰립니다.
+
+![RR과 LRU의 입력별 TLB miss rate와 page fault rate](./images/policy_comparison.png)
+
+- 접근이 가장 많이 몰린 Zipf 1.5에서 LRU는 RR보다 TLB miss가 22%, page fault가 23% 적었습니다.
+- 모든 page에 고르게 접근하는 Uniform에서는 두 정책의 차이가 거의 없었습니다.
+
+정확한 수치와 이유는 [결과 분석](#결과-분석)에 정리했습니다.
+
+## 직접 구현한 부분
+
+| 역할 | 파일과 함수 |
+|:---|:---|
+| 주소 분리 | `simulator.c`의 `get_vpn`, `get_offset`, `split_vpn` |
+| TLB 검색과 교체 | `simulator.c`의 `tlb_lookup`, `tlb_update` |
+| 3단계 page table 검색과 생성 | `simulator.c`의 `page_table_lookup`, `page_table_set`, `get_pd2`, `get_pt` |
+| Frame 할당과 page 교체 | `simulator.c`의 `alloc_frame_internal` |
+| 교체한 page 무효화 | `simulator.c`의 `clear_page_table_entry`, `tlb_invalidate_vpn` |
+| 접근 한 번의 전체 흐름 | `simulator.c`의 `simulate_access` |
+| Uniform, Zipf 입력 생성 | `testcase_generator.py` |
+| Log 분석과 그래프 생성 | `analysis_pa3.py` |
+
 ## 실행 방법
 
 `gcc`와 `make`가 필요합니다. Ubuntu 24.04와 GCC 13.3.0에서 경고 없이 빌드되고 테스트를 모두 통과했습니다.
@@ -99,20 +123,11 @@ flowchart TD
     F --> G["없는 page table<br>생성, PTE 갱신"] --> T
 ```
 
-| 단계 | `simulator.c`의 함수 |
-|:---|:---|
-| 주소 분리 | `get_vpn`, `get_offset`, `split_vpn` |
-| TLB 검색과 저장 | `tlb_lookup`, `tlb_update` |
-| Page table 검색과 갱신 | `page_table_lookup`, `page_table_set` |
-| Frame 할당과 교체 | `alloc_frame_internal` |
-| 교체한 page 무효화 | `clear_page_table_entry`, `tlb_invalidate_vpn` |
-| 전체 흐름 | `simulate_access` |
-
 ### 1. 교체 정책
 
 | 정책 | TLB에서 교체할 entry | 메모리에서 교체할 page |
 |:---|:---|:---|
-| RR | 0번부터 차례로 | 0번 frame부터 차례로, 교체할 수 없는 frame은 건너뜀 |
+| RR | 0번부터 차례로, 빈 자리가 있어도 순서를 지킴 | 0번 frame부터 차례로, 교체할 수 없는 frame은 건너뜀 |
 | LRU | 빈 자리, 없으면 가장 오래전에 사용한 entry | 가장 오래전에 사용한 page |
 
 두 정책 모두 빈 frame이 있으면 번호가 가장 작은 것부터 사용합니다. LRU에서는 TLB hit도 page를 사용한 것으로 기록합니다. 기록하지 않으면 TLB에서 계속 쓰이는 page가 오래된 page로 잘못 분류되어 교체될 수 있습니다.
@@ -153,11 +168,7 @@ Page를 메모리에서 내보낼 때는 PTE의 present bit뿐 아니라 TLB ent
 | RR | 0.8967 | 0.8435 | 0.5222 | 0.1451 |
 | LRU | **0.8955** | **0.8347** | **0.4620** | **0.1118** |
 
-아래는 LRU의 결과를 나타낸 그래프입니다.
-
-| TLB miss rate | Page fault rate |
-|:---:|:---:|
-| ![LRU의 입력별 TLB miss rate 그래프](./images/tlb_miss_rates.png) | ![LRU의 입력별 page fault rate 그래프](./images/page_fault_rates.png) |
+두 정책을 비교한 그래프는 [핵심 결과](#핵심-결과)에 있습니다. `analysis_pa3.py`가 LRU 결과만 그린 그래프는 [TLB miss rate](./images/tlb_miss_rates.png)와 [page fault rate](./images/page_fault_rates.png)에서 볼 수 있습니다.
 
 - **접근이 일부 page에 몰릴수록 miss와 page fault가 줄었습니다.** 확률로 계산하면 자주 쓰는 상위 16개 page가 전체 접근에서 차지하는 비율은 Uniform에서 3.1%, Zipf 1.0에서 49.6%, Zipf 1.5에서 84.0%입니다. TLB에는 16개만 들어가므로 이 비율이 높을수록 hit이 늘어납니다.
 - **Uniform의 결과는 계산값과 거의 같습니다.** TLB와 메모리가 모두 찬 상태에서 다음 page가 TLB의 16개 중 하나일 확률은 16/512, 메모리의 53개 중 하나일 확률은 53/512입니다. 이 확률로 구한 TLB miss rate는 0.9688, page fault rate는 0.8965입니다.
@@ -167,7 +178,7 @@ Page를 메모리에서 내보낼 때는 PTE의 present bit뿐 아니라 TLB ent
 
 ### 실험 다시 실행하기
 
-Python 3와 `matplotlib`이 필요합니다. 같은 seed를 쓰면 위의 LRU 결과를 그대로 얻을 수 있습니다.
+Python 3와 `matplotlib`이 필요합니다. 같은 seed를 쓰면 위의 결과를 그대로 얻을 수 있습니다. 먼저 입력을 만들고 LRU로 실행합니다.
 
 ```bash
 python3 testcase_generator.py -d uniform --seed 0 > tc_uniform.txt
@@ -181,6 +192,17 @@ done
 
 python3 analysis_pa3.py    # 표를 출력하고 그래프 6개를 저장
 ```
+
+RR의 수치는 같은 입력을 RR로 실행한 뒤 log에서 직접 세어 확인합니다.
+
+```bash
+for w in uniform zipf_05 zipf_10 zipf_15; do
+    ./simulator -p RR -f tc_$w.txt -l log_rr_$w.txt
+    echo "$w TLB miss: $(grep -c 'TLB Miss' log_rr_$w.txt), page fault: $(grep -c 'Page Table Miss' log_rr_$w.txt)"
+done
+```
+
+접근이 10,000회이므로 출력된 횟수를 10,000으로 나누면 표의 값이 됩니다.
 
 `analysis_pa3.py`는 log에서 `TLB Miss`와 `Page Table Miss`가 있는 접근을 세어 전체 접근 횟수로 나눕니다. TLB를 갱신한 뒤 같은 주소에 다시 접근한 기록은 횟수에 넣지 않습니다.
 
@@ -206,6 +228,7 @@ python3 analysis_pa3.py    # 표를 출력하고 그래프 6개를 저장
 
 **입력 검사**
 
+- `-f`와 `-l`에 같은 파일을 지정하면 입력 파일의 내용이 지워집니다.
 - 12 bits를 넘는 주소는 하위 12 bits만 사용합니다. `0x1fff`는 `0xfff`로 처리합니다.
 - 16진수로 읽을 수 없는 줄을 만나면 오류를 표시하지 않고 그 앞까지만 실행합니다.
 - 첫 줄의 접근 횟수를 빠뜨리고 `0x`로 시작하는 주소부터 적으면 횟수를 0으로 읽어 아무것도 실행하지 않습니다.
