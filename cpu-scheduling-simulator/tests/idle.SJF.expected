@@ -1,0 +1,8 @@
+=============PA2 Simulator Start=============
+Input file: tests/idle.json
+Pid 4 Start 3 End 5 Remain : 0
+Pid 2 Start 5 End 8 Remain : 0
+Pid 0 Start 12 End 16 Remain : 0
+Pid 6 Start 16 End 17 Remain : 0
+Pid 3 Start 30 End 31 Remain : 0
+Simulation Finished

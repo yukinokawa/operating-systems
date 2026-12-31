@@ -1,0 +1,6 @@
+[
+    {"pid": 1, "arrival_time": 1, "execution_time": 12},
+    {"pid": 2, "arrival_time": 3, "execution_time": 6},
+    {"pid": 3, "arrival_time": 5, "execution_time": 2},
+    {"pid": 4, "arrival_time": 7, "execution_time": 4}
+]

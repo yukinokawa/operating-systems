@@ -3,6 +3,7 @@
 *.out
 *.dSYM/
 mini-shell/mini_shell
+cpu-scheduling-simulator/simulator
 
 # macOS
 .DS_Store

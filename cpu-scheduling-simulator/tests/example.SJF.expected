@@ -1,0 +1,7 @@
+=============PA2 Simulator Start=============
+Input file: tests/example.json
+Pid 1 Start 1 End 13 Remain : 0
+Pid 3 Start 13 End 15 Remain : 0
+Pid 4 Start 15 End 19 Remain : 0
+Pid 2 Start 19 End 25 Remain : 0
+Simulation Finished

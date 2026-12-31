@@ -1,0 +1,12 @@
+=============PA2 Simulator Start=============
+Input file: tests/starvation.json
+Pid 1 Start 1 End 9 Remain : 0
+Pid 2 Start 9 End 12 Remain : 0
+Pid 3 Start 12 End 15 Remain : 0
+Pid 4 Start 15 End 18 Remain : 0
+Pid 5 Start 18 End 21 Remain : 0
+Pid 6 Start 21 End 24 Remain : 0
+Pid 7 Start 24 End 27 Remain : 0
+Pid 8 Start 27 End 30 Remain : 0
+Pid 9 Start 30 End 33 Remain : 0
+Simulation Finished
