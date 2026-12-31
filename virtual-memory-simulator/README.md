@@ -2,7 +2,7 @@
 
 12-bit 가상 주소를 물리 주소로 변환하는 과정을 재현하고, 교체 정책 RR과 LRU의 TLB miss rate와 page fault rate를 비교하는 simulator입니다.
 
-Simulator, 입력 생성기, 그래프 생성기를 직접 구현했고, log 출력 함수(`log.c`, `log.h`)는 skeleton code를 사용했습니다.
+Simulator, 입력 생성기, 그래프 생성기를 직접 구현했습니다.
 
 ## 핵심 결과
 
