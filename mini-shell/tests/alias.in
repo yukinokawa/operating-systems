@@ -1,0 +1,10 @@
+alias show='cat tests/data/fruits.txt'
+show | sort | head -n 1
+alias pick='grep an'
+cat tests/data/fruits.txt | pick -v
+alias say='echo first'
+say one
+alias say='echo second'
+say two
+echo say
+quit

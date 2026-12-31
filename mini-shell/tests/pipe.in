@@ -1,0 +1,3 @@
+cat tests/data/fruits.txt | sort
+cat tests/data/fruits.txt | grep an | sort -r
+quit

@@ -1,0 +1,9 @@
+cd tests/data
+cat fruits.txt
+cd ../..
+head -n 1 tests/data/fruits.txt
+cd ~
+tail -n 1 fruits.txt
+cd no_such_dir
+echo still running
+quit

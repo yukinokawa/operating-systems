@@ -1,0 +1,4 @@
+echo hello shell
+cat tests/data/fruits.txt
+head -n 2 tests/data/fruits.txt
+quit

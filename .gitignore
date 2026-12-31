@@ -1,0 +1,8 @@
+# build output
+*.o
+*.out
+*.dSYM/
+mini-shell/mini_shell
+
+# macOS
+.DS_Store
