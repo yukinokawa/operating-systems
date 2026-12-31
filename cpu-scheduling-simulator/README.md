@@ -2,7 +2,7 @@
 
 프로세스의 도착 시각과 실행 시간을 읽어 스케줄링 정책에 따라 CPU가 어떤 순서로 배정되는지 보여 주는 simulator입니다.
 
-`src/policy.c`의 SJF, STCF, Aging 정책을 직접 구현했고, FIFO와 나머지 simulator 코드는 제공된 skeleton code를 사용했습니다.
+`src/policy.c`의 SJF, STCF, Aging 정책을 직접 구현했고, FIFO 정책은 keleton code를 사용했습니다.
 
 ## 실행 방법
 
