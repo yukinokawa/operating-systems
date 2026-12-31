@@ -2,7 +2,7 @@
 
 명령을 한 줄씩 읽어 실행하는 작은 shell입니다. `system()`을 쓰지 않고 `fork`, `execvp`, `pipe`, `dup2`, `waitpid`로 구현했습니다.
 
-한 줄을 읽고 `quit`이면 끝내는 기본 반복문은 제공된 skeleton code를 사용했고, 명령 해석과 실행, pipe, `cd`, `alias`는 직접 구현했습니다.
+명령 해석과 실행, pipe, `cd`, `alias`를 직접 구현했습니다.
 
 ## 실행 방법
 
