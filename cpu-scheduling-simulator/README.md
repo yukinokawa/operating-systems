@@ -4,6 +4,27 @@
 
 `src/policy.c`의 SJF, STCF, Aging 정책을 직접 구현했고, FIFO와 simulator 코드는 skeleton code를 사용했습니다.
 
+## 핵심 결과
+
+짧은 프로세스가 계속 도착할 때 긴 프로세스(1번, 파란색)가 언제 실행되는지 비교했습니다.
+
+![STCF와 Aging에서 프로세스가 실행된 시간](./images/starvation.png)
+
+- 1번이 연속으로 기다린 최대 시간은 STCF에서 24, Aging에서 5입니다.
+- 대신 Aging은 선점이 1번에서 20번으로 늘고, 평균 turnaround time이 9.33에서 14.56으로 길어집니다.
+
+입력과 계산 기준은 [결과 비교](#결과-비교)에 정리했습니다.
+
+## 직접 구현한 부분
+
+| 역할 | `src/policy.c`의 함수 |
+|:---|:---|
+| 남은 시간 순서로 ready queue에 추가 | `insert_sort_time` |
+| SJF, STCF의 도착 처리와 STCF의 선점 | `SJF`, `STCF` |
+| Aging의 대기 시간과 우선순위 계산 | `waiting_stint_now`, `compute_priority` |
+| 우선순위 순서로 ready queue에 추가 | `insert_sort_priority` |
+| Aging의 도착 처리, 프로세스 선택, 선점 | `AGING` |
+
 ## 실행 방법
 
 `gcc`, `make`, `pkg-config`, `json-c`가 필요합니다. Ubuntu 24.04와 GCC 13.3.0에서 경고 없이 빌드되고 테스트를 모두 통과했습니다.
@@ -144,5 +165,6 @@ cpu-scheduling-simulator/
 │   └── common.c       # 입력 읽기와 queue (제공된 코드)
 ├── lib/               # header (제공된 코드)
 ├── tests/             # 입력(.json)과 정책별 기대 출력(.expected)
+├── images/            # 결과 그래프
 └── Makefile
 ```
