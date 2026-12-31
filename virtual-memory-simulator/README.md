@@ -89,14 +89,14 @@ PA: 0x018
 
 ```mermaid
 flowchart TD
-    A["가상 주소를 VPN과 offset으로 분리"] --> B{"TLB에 있는가"}
-    B -- 예 --> P["PFN과 offset으로 물리 주소 계산"]
-    B -- 아니요 --> C{"page table에 있는가"}
-    C -- 예 --> T["TLB에 저장하고 다시 접근"] --> P
-    C -- "아니요 (page fault)" --> D{"빈 frame이 있는가"}
-    D -- 예 --> F["frame에 page 저장"]
-    D -- 아니요 --> E["교체할 page를 골라<br>PTE와 TLB entry 무효화"] --> F
-    F --> G["없는 page table을 만들고 PTE 갱신"] --> T
+    A["가상 주소를<br>VPN과 offset으로<br>분리"] --> B{"TLB에<br>있는가"}
+    B -- 예 --> P["PFN과 offset으로<br>물리 주소 계산"]
+    B -- 아니요 --> C{"page table에<br>있는가"}
+    C -- 예 --> T["TLB에 저장하고<br>다시 접근"] --> P
+    C -- "아니요 (page fault)" --> D{"빈 frame이<br>있는가"}
+    D -- 예 --> F["frame에<br>page 저장"]
+    D -- 아니요 --> E["교체할 page 선택<br>PTE와 TLB entry<br>무효화"] --> F
+    F --> G["없는 page table을<br>만들고 PTE 갱신"] --> T
 ```
 
 | 단계 | `simulator.c`의 함수 |
