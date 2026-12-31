@@ -30,7 +30,7 @@ Simulator, 입력 생성기, 그래프 생성기를 직접 구현했고, log 출
 
 ## 실행 방법
 
-`gcc`와 `make`가 필요합니다. Ubuntu 24.04와 GCC 13.3.0에서 경고 없이 빌드되고 테스트를 모두 통과했습니다.
+`gcc`와 `make`가 필요합니다. Ubuntu 22.04(WSL2)와 GCC 11.4.0에서 개발했습니다. Ubuntu 24.04와 GCC 13.3.0에서도 경고 없이 빌드되고 테스트를 모두 통과했습니다.
 
 ```bash
 make                                                     # simulator 빌드
